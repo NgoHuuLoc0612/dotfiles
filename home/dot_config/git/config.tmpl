@@ -1,0 +1,81 @@
+[user]
+    name  = {{ .name }}
+    email = {{ .email }}
+
+[core]
+    editor     = nano
+    pager      = delta
+    autocrlf   = input
+    whitespace = fix,-indent-with-non-tab,trailing-space,cr-at-eol
+    # Fix WSL2 line endings
+    eol        = lf
+
+[init]
+    defaultBranch = main
+
+[push]
+    default       = current
+    autoSetupRemote = true
+
+[pull]
+    rebase = true
+
+[fetch]
+    prune = true
+
+[rebase]
+    autoStash = true
+
+[merge]
+    conflictstyle = diff3
+    tool          = vscode
+
+[diff]
+    algorithm    = histogram
+    colorMoved   = default
+    tool         = vscode
+
+[delta]
+    navigate        = true
+    light           = false
+    line-numbers    = true
+    side-by-side    = true
+    syntax-theme    = Catppuccin-mocha
+
+[interactive]
+    diffFilter = delta --color-only
+
+[color]
+    ui = auto
+
+[alias]
+    st   = status -sb
+    lg   = log --oneline --graph --decorate --all
+    lgg  = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+    undo = reset HEAD~1 --mixed
+    unstage = reset HEAD --
+    fixup  = commit --amend --no-edit
+    aliases = config --get-regexp alias
+    root   = rev-parse --show-toplevel
+    wip    = !git add -A && git commit -m "wip: $(date '+%Y-%m-%d %H:%M')"
+    unwip  = reset HEAD~1 --mixed
+    # List files changed in last commit
+    changed = diff-tree --no-commit-id -r --name-only HEAD
+    # Prune local branches that are gone from remote
+    gone   = !git fetch -p && git branch -vv | awk '/: gone]/{print $1}' | xargs -r git branch -d
+
+[url "git@github.com:"]
+    insteadOf = https://github.com/
+
+[credential]
+    helper = /usr/lib/git-core/git-credential-libsecret
+
+[filter "lfs"]
+    clean    = git-lfs clean -- %f
+    smudge   = git-lfs smudge -- %f
+    process  = git-lfs filter-process
+    required = true
+
+[include]
+    # Local per-machine overrides (not tracked)
+    path = ~/.gitconfig.local

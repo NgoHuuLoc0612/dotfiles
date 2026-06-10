@@ -1,0 +1,60 @@
+# VS Code extensions to install
+# Run: cat extensions.txt | xargs -L1 code --install-extension
+
+# Themes
+EliverLara.andromeda
+
+# Git
+eamodio.gitlens
+github.vscode-pull-request-github
+mhutchie.git-graph
+
+# Language support
+ms-vscode.cpptools
+ms-vscode.cpptools-extension-pack
+ms-python.python
+ms-python.vscode-pylance
+charliermarsh.ruff
+golang.go
+redhat.vscode-yaml
+ms-azuretools.vscode-docker
+bradlc.vscode-tailwindcss
+prisma.prisma
+
+# Formatting
+esbenp.prettier-vscode
+dbaeumer.vscode-eslint
+EditorConfig.EditorConfig
+
+# IntelliSense / AI
+github.copilot
+github.copilot-chat
+
+# Tools
+ritwickdey.liveserver
+humao.rest-client
+rangav.vscode-thunder-client
+formulahendry.code-runner
+ms-vscode-remote.remote-wsl
+ms-vscode-remote.remote-ssh
+ms-vscode.remote-explorer
+
+# Database
+cweijan.vscode-postgresql-client2
+mtxr.sqltools
+mtxr.sqltools-driver-pg
+
+# UI / DX
+christian-kohler.path-intellisense
+naumovs.color-highlight
+oderwat.indent-rainbow
+gruntfuggly.todo-tree
+usernamehw.errorlens
+streetsidesoftware.code-spell-checker
+aaron-bond.better-comments
+
+# File support
+yzhang.markdown-all-in-one
+redhat.vscode-xml
+tamasfe.even-better-toml
+mikestead.dotenv

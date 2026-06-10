@@ -1,0 +1,13 @@
+# ~/.bash_profile — managed by chezmoi
+# Login shell: source .bashrc for consistency
+[ -f ~/.bashrc ] && source ~/.bashrc
+
+# XDG Base Dirs
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_CACHE_HOME="$HOME/.cache"
+export XDG_STATE_HOME="$HOME/.local/state"
+
+# Lang
+export LANG="en_US.UTF-8"
+export LC_ALL="en_US.UTF-8"
